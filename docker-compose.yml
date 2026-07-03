@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  espocrm-db:
+    image: mariadb:latest
+    container_name: espocrm-db
+    environment:
+      MARIADB_ROOT_PASSWORD: root_password_espocrm_123
+      MARIADB_DATABASE: espocrm
+      MARIADB_USER: espocrm
+      MARIADB_PASSWORD: db_password_espocrm_123
+    volumes:
+      - espocrm-db:/var/lib/mysql
+    restart: always
+
+  espocrm:
+    image: espocrm/espocrm:latest
+    container_name: espocrm
+    ports:
+      - "8088:80"
+    environment:
+      ESPOCRM_DATABASE_HOST: espocrm-db
+      ESPOCRM_DATABASE_USER: espocrm
+      ESPOCRM_DATABASE_PASSWORD: db_password_espocrm_123
+      ESPOCRM_DATABASE_NAME: espocrm
+      ESPOCRM_LANGUAGE: es_ES
+    volumes:
+      - espocrm-custom:/var/www/html/custom
+      - espocrm-data:/var/www/html/data
+      - espocrm-client-custom:/var/www/html/client/custom
+    depends_on:
+      - espocrm-db
+    restart: always
+
+volumes:
+  espocrm-db:
+  espocrm-custom:
+  espocrm-data:
+  espocrm-client-custom:

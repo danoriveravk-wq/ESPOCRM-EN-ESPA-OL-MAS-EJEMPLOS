@@ -1,0 +1,5 @@
+{
+    "GenerateDemoData": {
+        "jobClassName": "Espo\\Custom\\Jobs\\GenerateDemoData"
+    }
+}
